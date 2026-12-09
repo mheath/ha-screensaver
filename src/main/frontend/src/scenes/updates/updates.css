@@ -10,7 +10,7 @@
 
 .updates-scene .heading { margin: 0 0 3vmin; font-size: 6vmin; font-weight: 700; }
 
-.updates-scene .list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6vmin; min-height: 0; }
+.updates-scene .list { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.6vmin; min-height: 0; }
 
 .updates-scene .row {
   display: grid; grid-template-columns: 3.4vmin 1fr auto; align-items: center; column-gap: 1.6vmin;
