@@ -17,7 +17,9 @@ public enum SceneType {
 
 	CALENDAR(2, Duration.ofSeconds(20)),
 
-	LOW_BATTERIES(3, Duration.ofSeconds(20));
+	LOW_BATTERIES(3, Duration.ofSeconds(20)),
+
+	UPDATES(3, Duration.ofSeconds(20));
 
 	private final double defaultWeight;
 

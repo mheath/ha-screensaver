@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Stream;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
@@ -31,6 +32,7 @@ import org.springframework.validation.annotation.Validated;
  * @param snakes snakes scene options
  * @param calendar calendar scene options
  * @param batteries low-batteries scene options
+ * @param updates updates scene options
  * @param rotation default weight, duration and enablement for each scene type
  * @param kiosks per-kiosk overrides keyed by the {@code ?kiosk=} id
  */
@@ -38,7 +40,8 @@ import org.springframework.validation.annotation.Validated;
 @Validated
 public record ScreensaverProperties(@Valid @NotNull HomeAssistant homeAssistant, @Valid @DefaultValue Clock clock,
 		@Valid @DefaultValue Snakes snakes, @Valid @DefaultValue Calendar calendar,
-		@Valid @DefaultValue Batteries batteries, @Valid @DefaultValue Rotation rotation,
+		@Valid @DefaultValue Batteries batteries, @Valid @DefaultValue Updates updates,
+		@Valid @DefaultValue Rotation rotation,
 		Map<String, @Valid Kiosk> kiosks) {
 
 	/** Every palette color except black can be a snake. */
@@ -198,6 +201,31 @@ public record ScreensaverProperties(@Valid @NotNull HomeAssistant homeAssistant,
 		@AssertTrue(message = "dead-after must be positive")
 		public boolean isDeadAfterPositive() {
 			return this.deadAfter == null || (!this.deadAfter.isNegative() && !this.deadAfter.isZero());
+		}
+
+	}
+
+	/**
+	 * Updates scene options.
+	 *
+	 * @param pinned update entity ids shown first, in this order
+	 * @param exclude update entity ids that are never shown
+	 */
+	public record Updates(List<String> pinned, List<String> exclude) {
+
+		public Updates {
+			pinned = (pinned != null) ? List.copyOf(pinned) : List.of();
+			exclude = (exclude != null) ? List.copyOf(exclude) : List.of();
+		}
+
+		@AssertTrue(message = "updates entries must be update entity ids")
+		public boolean isUpdateEntities() {
+			return Stream.concat(this.pinned.stream(), this.exclude.stream()).allMatch((id) -> id.startsWith("update."));
+		}
+
+		@AssertTrue(message = "an update cannot be both pinned and excluded")
+		public boolean isPinnedAndExcludedDisjoint() {
+			return this.pinned.stream().noneMatch(this.exclude::contains);
 		}
 
 	}

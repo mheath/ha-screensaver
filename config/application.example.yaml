@@ -62,12 +62,18 @@ screensaver:
     exclude:                 # battery entity ids never shown (a phone reports its own battery)
       - sensor.phone_battery_level
 
+  updates:
+    pinned:                  # update entity ids shown first, in this order (network gear)
+      - update.dream_machine_pro
+    exclude: []              # update entity ids never shown (skipping an update in Home Assistant also hides it)
+
   rotation:
     scenes:
       clock: { weight: 2, duration: 20s }
       snakes: { weight: 2, duration: 45s }
       calendar: { weight: 2, duration: 20s }
       low-batteries: { weight: 3, duration: 20s }
+      updates: { weight: 3, duration: 20s }
 
   kiosks:
     bedroom:

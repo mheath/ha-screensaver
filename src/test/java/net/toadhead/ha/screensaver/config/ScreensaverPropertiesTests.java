@@ -171,6 +171,40 @@ class ScreensaverPropertiesTests {
 	}
 
 	@Test
+	void bindsUpdateDefaults() {
+		this.runner.run((context) -> {
+			ScreensaverProperties.Updates updates = context.getBean(ScreensaverProperties.class).updates();
+			assertThat(updates.pinned()).isEmpty();
+			assertThat(updates.exclude()).isEmpty();
+		});
+	}
+
+	@Test
+	void bindsUpdateSettings() {
+		this.runner
+			.withPropertyValues("screensaver.updates.pinned[0]=update.router", "screensaver.updates.pinned[1]=update.ap",
+					"screensaver.updates.exclude[0]=update.mushroom", "screensaver.rotation.scenes.updates.weight=5")
+			.run((context) -> {
+				ScreensaverProperties properties = context.getBean(ScreensaverProperties.class);
+				assertThat(properties.updates().pinned()).containsExactly("update.router", "update.ap");
+				assertThat(properties.updates().exclude()).containsExactly("update.mushroom");
+				assertThat(properties.rotation().scenes().get(SceneType.UPDATES).weight()).isEqualTo(5.0);
+			});
+	}
+
+	@Test
+	void rejectsUpdateIdsOutsideTheUpdateDomain() {
+		assertFails("updates entries must be update entity ids", "screensaver.updates.pinned[0]=sensor.router");
+		assertFails("updates entries must be update entity ids", "screensaver.updates.exclude[0]=router");
+	}
+
+	@Test
+	void rejectsUpdatesThatArePinnedAndExcluded() {
+		assertFails("an update cannot be both pinned and excluded", "screensaver.updates.pinned[0]=update.router",
+				"screensaver.updates.exclude[0]=update.router");
+	}
+
+	@Test
 	void rejectsThresholdOutOfRange() {
 		assertFails("must be greater than or equal to 1", "screensaver.batteries.threshold=0");
 		assertFails("must be less than or equal to 100", "screensaver.batteries.threshold=101");
