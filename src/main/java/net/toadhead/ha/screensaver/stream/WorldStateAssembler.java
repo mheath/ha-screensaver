@@ -13,6 +13,7 @@ import net.toadhead.ha.screensaver.config.ScreensaverProperties.Snake;
 import net.toadhead.ha.screensaver.ha.EntityState;
 import net.toadhead.ha.screensaver.ha.HomeAssistantState;
 import net.toadhead.ha.screensaver.stream.WorldState.SnakeValue;
+import net.toadhead.ha.screensaver.updates.UpdateDetector;
 
 /**
  * Derives {@link WorldState} from configuration and Home Assistant state.
@@ -29,7 +30,8 @@ final class WorldStateAssembler {
 			.map((entry) -> snakeValue(entry, ha))
 			.toList();
 		return new WorldState(ha.connected(), snakes, new WorldState.Calendar(calendarEvents),
-				LowBatteryDetector.detect(ha.all(), ha.registry(), properties.batteries(), now));
+				LowBatteryDetector.detect(ha.all(), ha.registry(), properties.batteries(), now),
+				UpdateDetector.detect(ha.all(), ha.registry(), properties.updates()));
 	}
 
 	private static SnakeValue snakeValue(Map.Entry<String, Snake> entry, HomeAssistantState ha) {

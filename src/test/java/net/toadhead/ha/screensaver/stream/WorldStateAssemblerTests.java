@@ -13,6 +13,7 @@ import net.toadhead.ha.screensaver.config.TestProperties;
 import net.toadhead.ha.screensaver.ha.EntityState;
 import net.toadhead.ha.screensaver.ha.HomeAssistantState;
 import net.toadhead.ha.screensaver.stream.WorldState.SnakeValue;
+import net.toadhead.ha.screensaver.updates.PendingUpdate;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -113,11 +114,36 @@ class WorldStateAssemblerTests {
 	@Test
 	void serializesLowBatteriesForTheBrowser() {
 		WorldState state = new WorldState(true, List.of(), new WorldState.Calendar(List.of()),
-				List.of(new LowBattery("d1", "Back door lock", LowBattery.Status.DEAD, null)));
+				List.of(new LowBattery("d1", "Back door lock", LowBattery.Status.DEAD, null)), List.of());
 		JsonNode battery = JsonMapper.shared().valueToTree(state).path("lowBatteries").path(0);
 		assertThat(battery.path("status").asString("")).isEqualTo("dead");
 		assertThat(battery.path("level").isNull()).isTrue();
 		assertThat(battery.path("name").asString("")).isEqualTo("Back door lock");
+	}
+
+	@Test
+	void includesPendingUpdates() {
+		this.ha.markConnected(List.of(new EntityState("update.router", "on",
+				json("{\"friendly_name\":\"Router\",\"installed_version\":\"1.0\",\"latest_version\":\"1.1\"}"),
+				Instant.now())));
+		WorldState state = WorldStateAssembler.assemble(TestProperties.withSnakes(Map.of(), Map.of()), this.ha,
+				List.of(), Instant.now());
+		assertThat(state.updates())
+			.containsExactly(new PendingUpdate("update.router", "Router", false, "1.0", "1.1", false));
+	}
+
+	@Test
+	void serializesUpdatesForTheBrowser() {
+		WorldState state = new WorldState(true, List.of(), new WorldState.Calendar(List.of()), List.of(),
+				List.of(new PendingUpdate("update.router", "Dream Machine Pro", true, "4.1.13", null, true)));
+		JsonNode update = JsonMapper.shared().valueToTree(state).path("updates").path(0);
+		assertThat(update.path("id").asString("")).isEqualTo("update.router");
+		assertThat(update.path("name").asString("")).isEqualTo("Dream Machine Pro");
+		assertThat(update.path("pinned").isBoolean()).isTrue();
+		assertThat(update.path("pinned").asBoolean()).isTrue();
+		assertThat(update.path("installedVersion").asString("")).isEqualTo("4.1.13");
+		assertThat(update.path("latestVersion").isNull()).isTrue();
+		assertThat(update.path("installing").asBoolean()).isTrue();
 	}
 
 	private static JsonNode json(String json) {
