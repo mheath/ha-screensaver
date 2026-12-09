@@ -1,0 +1,37 @@
+/* Modern look on purpose: the DOS text-mode style belongs to snakes and the clock. */
+.updates-scene {
+  position: absolute; inset: 0; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  padding: 5vmin 6vmin 4vmin;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(160deg, #2a1d3d 0%, #142338 100%);
+}
+
+.updates-scene .heading { margin: 0 0 3vmin; font-size: 6vmin; font-weight: 700; }
+
+.updates-scene .list { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6vmin; min-height: 0; }
+
+.updates-scene .row {
+  display: grid; grid-template-columns: 3.4vmin 1fr auto; align-items: center; column-gap: 1.6vmin;
+  padding: 0.8vmin 1.6vmin; border-left: 0.8vmin solid transparent; border-radius: 0.8vmin;
+  font-size: 2.6vmin;
+}
+
+/* Pinned rows stand out by size, weight and the shield, not by color alone. */
+.updates-scene .row.pinned {
+  font-size: 3.4vmin; font-weight: 700; padding: 1.4vmin 1.6vmin;
+  background: rgba(159, 216, 255, 0.12); border-left-color: #9fd8ff;
+}
+
+.updates-scene .icon svg { display: block; width: 3.4vmin; height: 3.4vmin; }
+
+.updates-scene .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.updates-scene .version {
+  white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+.updates-scene .version b { color: #ffffff; font-weight: 700; }
+
+.updates-scene .more { text-align: right; font-size: 2.4vmin; color: rgba(255, 255, 255, 0.6); }

@@ -1,7 +1,7 @@
 import type { PaletteName } from './palette';
 
 /** Matches net.toadhead.ha.screensaver.config.SceneType ids. */
-export type SceneType = 'clock' | 'snakes' | 'calendar' | 'low-batteries';
+export type SceneType = 'clock' | 'snakes' | 'calendar' | 'low-batteries' | 'updates';
 
 export interface SceneConfig {
   type: SceneType;
@@ -67,6 +67,19 @@ export interface WorldState {
   snakes: SnakeValue[];
   calendar: { events: CalendarEvent[] };
   lowBatteries: LowBattery[];
+  updates: PendingUpdate[];
+}
+
+/** One update waiting to be installed (net.toadhead.ha.screensaver.updates.PendingUpdate). */
+export interface PendingUpdate {
+  /** The update entity id. */
+  id: string;
+  name: string;
+  /** Configured to be shown first and highlighted. */
+  pinned: boolean;
+  installedVersion: string | null;
+  latestVersion: string | null;
+  installing: boolean;
 }
 
 /** One battery that is dead or below the threshold (net.toadhead.ha.screensaver.batteries.LowBattery). */

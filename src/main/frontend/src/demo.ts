@@ -9,6 +9,7 @@ export const DEMO_CONFIG: KioskConfig = {
     { type: 'snakes', weight: 2, durationMs: 30_000 },
     { type: 'calendar', weight: 2, durationMs: 20_000 },
     { type: 'low-batteries', weight: 2, durationMs: 20_000 },
+    { type: 'updates', weight: 2, durationMs: 20_000 },
   ],
   clock: { use24Hour: false },
   snakes: {
@@ -57,8 +58,25 @@ export function demoState(timeMs: number): WorldState {
       { id: 'leak', name: 'Basement leak sensor', status: 'low', level: 6 },
       { id: 'contact', name: 'Front door contact', status: 'low', level: 9 },
     ],
+    updates: DEMO_UPDATES,
   };
 }
+
+/** Pinned first, then alphabetical, as the backend sends them; 12 rows so "and 2 more" shows. */
+const DEMO_UPDATES: WorldState['updates'] = [
+  { id: 'update.udm', name: 'Dream Machine Pro', pinned: true, installedVersion: '4.1.13', latestVersion: '4.3.6', installing: false },
+  { id: 'update.office_ap', name: 'Office access point', pinned: true, installedVersion: '7.0.66', latestVersion: '7.1.12', installing: true },
+  { id: 'update.basement_switch', name: 'Basement switch', pinned: true, installedVersion: '7.1.26', latestVersion: '7.2.3', installing: false },
+  { id: 'update.mushroom', name: 'Awesome Mushroom Dashboard Cards for the Kitchen Tablet and Everything Else', pinned: false, installedVersion: '4.2.0', latestVersion: '4.3.1', installing: false },
+  { id: 'update.esphome', name: 'ESPHome', pinned: false, installedVersion: '2026.11.2', latestVersion: '2026.12.0', installing: false },
+  { id: 'update.frigate', name: 'Frigate', pinned: false, installedVersion: '0.16.2', latestVersion: '0.17.0', installing: false },
+  { id: 'update.core', name: 'Home Assistant Core', pinned: false, installedVersion: '2026.11.4', latestVersion: '2026.12.0', installing: false },
+  { id: 'update.os', name: 'Home Assistant Operating System', pinned: false, installedVersion: '17.1', latestVersion: '17.2', installing: false },
+  { id: 'update.hue', name: 'Hue Bridge', pinned: false, installedVersion: '1968096020', latestVersion: '1970084010', installing: false },
+  { id: 'update.mqtt', name: 'Mosquitto broker', pinned: false, installedVersion: '6.5.1', latestVersion: '6.5.2', installing: false },
+  { id: 'update.music', name: 'Music Assistant', pinned: false, installedVersion: null, latestVersion: '2.7.0', installing: false },
+  { id: 'update.z2m', name: 'Zigbee2MQTT', pinned: false, installedVersion: '2.6.1', latestVersion: '2.7.0', installing: false },
+];
 
 /** Events placed around the current hour, so `?demo&scene=calendar` always has something to show. */
 export function demoCalendar(timeMs: number): CalendarEvent[] {

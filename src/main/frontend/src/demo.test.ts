@@ -60,3 +60,18 @@ describe('demo batteries', () => {
     expect(batteries.some((b) => b.level === 0)).toBe(true);
   });
 });
+
+describe('demo updates', () => {
+  it('lists the updates scene', () => {
+    expect(DEMO_CONFIG.scenes.map((s) => s.type)).toContain('updates');
+  });
+
+  it('pins at least two updates ahead of the rest, has one installing, and overflows ten rows', () => {
+    const updates = demoState(Date.now()).updates;
+    const pinned = updates.filter((u) => u.pinned);
+    expect(pinned.length).toBeGreaterThanOrEqual(2);
+    expect(updates.slice(0, pinned.length).every((u) => u.pinned)).toBe(true);
+    expect(updates.some((u) => u.installing)).toBe(true);
+    expect(updates.length).toBeGreaterThan(10);
+  });
+});
