@@ -62,7 +62,7 @@ export function demoState(timeMs: number): WorldState {
   };
 }
 
-/** Pinned first, then alphabetical, as the backend sends them; 12 rows so "and 2 more" shows. */
+/** Pinned first, then alphabetical, as the backend sends them; 13 rows so "and 3 more" shows. */
 const DEMO_UPDATES: WorldState['updates'] = [
   { id: 'update.udm', name: 'Dream Machine Pro', pinned: true, installedVersion: '4.1.13', latestVersion: '4.3.6', installing: false },
   { id: 'update.office_ap', name: 'Office access point', pinned: true, installedVersion: '7.0.66', latestVersion: '7.1.12', installing: true },
@@ -70,6 +70,7 @@ const DEMO_UPDATES: WorldState['updates'] = [
   { id: 'update.mushroom', name: 'Awesome Mushroom Dashboard Cards for the Kitchen Tablet and Everything Else', pinned: false, installedVersion: '4.2.0', latestVersion: '4.3.1', installing: false },
   { id: 'update.esphome', name: 'ESPHome', pinned: false, installedVersion: '2026.11.2', latestVersion: '2026.12.0', installing: false },
   { id: 'update.frigate', name: 'Frigate', pinned: false, installedVersion: '0.16.2', latestVersion: '0.17.0', installing: false },
+  { id: 'update.garage_shelly', name: 'Garage door relay', pinned: false, installedVersion: '20230913-112003/v1.14.0-gcb84623', latestVersion: '20241011-114455/v1.14.1-rc1-g0617c15', installing: false },
   { id: 'update.core', name: 'Home Assistant Core', pinned: false, installedVersion: '2026.11.4', latestVersion: '2026.12.0', installing: false },
   { id: 'update.os', name: 'Home Assistant Operating System', pinned: false, installedVersion: '17.1', latestVersion: '17.2', installing: false },
   { id: 'update.hue', name: 'Hue Bridge', pinned: false, installedVersion: '1968096020', latestVersion: '1970084010', installing: false },

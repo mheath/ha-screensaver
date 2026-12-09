@@ -28,8 +28,11 @@
 
 .updates-scene .name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Ordinary versions stay on one line; an unusually long one (Shelly builds) wraps
+   rather than pushing the name off screen or hiding the version on offer. */
 .updates-scene .version {
-  white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 400;
+  max-width: 45vmin; overflow-wrap: anywhere; text-align: right;
+  font-variant-numeric: tabular-nums; font-weight: 400;
   color: rgba(255, 255, 255, 0.7);
 }
 .updates-scene .version b { color: #ffffff; font-weight: 700; }
