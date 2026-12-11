@@ -4,6 +4,9 @@ spring:
   web:
     resources:
       cache:
+        # Buildpack images date every file 1980-01-01, so the date can't tell one
+        # release's index.html from the next; without it kiosks re-download each time.
+        use-last-modified: false
         cachecontrol:
           # Kiosks reload after every deploy; they must never reuse a stale index.html.
           no-cache: true
