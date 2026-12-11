@@ -65,10 +65,6 @@ screensaver:
   updates:
     pinned:                  # update entity ids shown first, in this order (network gear)
       - update.rack_router_firmware_updates_available
-      - update.home_assistant_core_update
-      - update.ap_switch_firmware_update
-      - update.basement_ap_firmware_update
-      - update.primary_ap_firmware_update
     exclude: []              # update entity ids never shown (skipping an update in Home Assistant also hides it)
 
   rotation:
